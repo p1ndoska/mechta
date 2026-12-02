@@ -183,7 +183,7 @@ publicRouter.get('/:id/photos/:photoId', async (req, res) => {
   let type = photo.type;
   if (req.query.size === 'thumb') {
     data = photo.thumb ?? (await thumbnail(Buffer.from(photo.data)));
-    type = 'image/jpeg';
+    type = 'image/webp';
     if (!photo.thumb) await prisma.roomPhoto.update({ where: { id: photo.id }, data: { thumb: data } });
   }
   res.set('Content-Type', type);

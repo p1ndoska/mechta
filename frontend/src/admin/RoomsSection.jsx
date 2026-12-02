@@ -24,7 +24,7 @@ async function preparePhoto(file) {
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
-  return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.85));
+  return new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.9));
 }
 
 function formatPrice(room) {

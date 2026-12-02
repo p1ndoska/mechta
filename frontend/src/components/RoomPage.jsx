@@ -85,7 +85,7 @@ function Lightbox({ photos, index, setIndex }) {
   return (
     <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/88" role="dialog" aria-modal="true" onClick={close}>
       <img
-        className="max-h-[calc(100vh-100px)] max-w-[calc(100vw-140px)] rounded-sm object-contain max-xl:max-h-[calc(100vh-120px)] max-xl:max-w-[100vw] max-xl:rounded-none" src={photos[index]} alt="" onClick={(e) => e.stopPropagation()} />
+        className="aspect-[4/3] w-[min(100vw-140px,(100vh-100px)*4/3)] rounded-sm object-cover max-xl:w-[min(100vw,(100vh-120px)*4/3)] max-xl:rounded-none" src={photos[index]} alt="" onClick={(e) => e.stopPropagation()} />
       <button className="absolute top-3.5 right-5 cursor-pointer border-0 bg-transparent text-[44px] leading-none text-white" type="button" onClick={close} aria-label="Закрыть">
         ×
       </button>
