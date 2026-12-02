@@ -182,9 +182,12 @@ publicRouter.get('/:id/photos/:photoId', async (req, res) => {
   let data = photo.data;
   let type = photo.type;
   if (req.query.size === 'thumb') {
-    data = photo.thumb ?? (await thumbnail(Buffer.from(photo.data)));
-    type = 'image/webp';
-    if (!photo.thumb) await prisma.roomPhoto.update({ where: { id: photo.id }, data: { thumb: data } });
+    const thumb = photo.thumb ?? (await thumbnail(Buffer.from(photo.data)));
+    if (thumb) {
+      data = thumb;
+      type = 'image/webp';
+      if (!photo.thumb) await prisma.roomPhoto.update({ where: { id: photo.id }, data: { thumb } });
+    }
   }
   res.set('Content-Type', type);
   res.set('Cache-Control', 'public, max-age=31536000, immutable');
