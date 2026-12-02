@@ -1,5 +1,6 @@
 const express = require('express');
 const prisma = require('./prisma');
+const { preparePhoto, thumbnail } = require('./photos');
 
 const FIELDS = {
   id: true,
@@ -38,7 +39,10 @@ function toJson(room) {
     // Версия в адресе меняется при каждом изменении карточки, поэтому фото можно кэшировать надолго
     photoUrl: room.photoType ? `/api/rooms/${room.id}/photo?v=${room.updatedAt.getTime()}` : null,
     ...(room.photos && {
-      photos: room.photos.map((photo) => ({ id: photo.id, url: `/api/rooms/${room.id}/photos/${photo.id}` })),
+      photos: room.photos.map((photo) => {
+        const url = `/api/rooms/${room.id}/photos/${photo.id}`;
+        return { id: photo.id, url, thumbUrl: `${url}?size=thumb` };
+      }),
     }),
   };
 }
@@ -172,12 +176,19 @@ publicRouter.get('/:id', async (req, res) => {
 publicRouter.get('/:id/photos/:photoId', async (req, res) => {
   const photo = await prisma.roomPhoto.findFirst({
     where: { id: Number(req.params.photoId) || 0, roomId: Number(req.params.id) || 0 },
-    select: { data: true, type: true },
+    select: { id: true, data: true, thumb: true, type: true },
   });
   if (!photo) return res.sendStatus(404);
-  res.set('Content-Type', photo.type);
+  let data = photo.data;
+  let type = photo.type;
+  if (req.query.size === 'thumb') {
+    data = photo.thumb ?? (await thumbnail(Buffer.from(photo.data)));
+    type = 'image/jpeg';
+    if (!photo.thumb) await prisma.roomPhoto.update({ where: { id: photo.id }, data: { thumb: data } });
+  }
+  res.set('Content-Type', type);
   res.set('Cache-Control', 'public, max-age=31536000, immutable');
-  res.send(Buffer.from(photo.data));
+  res.send(Buffer.from(data));
 });
 
 publicRouter.get('/:id/photo', async (req, res) => {
@@ -224,7 +235,12 @@ function adminRouter(requireAdmin) {
     const photo = readPhoto(req);
     if (!photo) return res.status(400).json(PHOTO_ERROR);
     const id = Number(req.params.id) || 0;
-    const { count } = await prisma.room.updateMany({ where: { id }, data: { photo: photo.data, photoType: photo.type } });
+    const ready = await preparePhoto(photo).catch(() => null);
+    if (!ready) return res.status(400).json(PHOTO_ERROR);
+    const { count } = await prisma.room.updateMany({
+      where: { id },
+      data: { photo: ready.data, photoType: ready.type, photoCompressed: true },
+    });
     if (!count) return res.status(404).json({ error: 'Номер не найден' });
     res.json(toJson(await prisma.room.findUnique({ where: { id }, select: FIELDS })));
   });
@@ -242,7 +258,11 @@ function adminRouter(requireAdmin) {
       return res.status(404).json({ error: 'Номер не найден' });
     }
     const last = await prisma.roomPhoto.aggregate({ where: { roomId }, _max: { sortOrder: true } });
-    await prisma.roomPhoto.create({ data: { roomId, ...photo, sortOrder: (last._max.sortOrder ?? 0) + 1 } });
+    const ready = await preparePhoto(photo).catch(() => null);
+    if (!ready) return res.status(400).json(PHOTO_ERROR);
+    await prisma.roomPhoto.create({
+      data: { roomId, ...ready, thumb: await thumbnail(ready.data), sortOrder: (last._max.sortOrder ?? 0) + 1 },
+    });
     res.status(201).json(await roomPhotos(roomId));
   });
 

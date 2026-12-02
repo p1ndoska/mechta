@@ -266,7 +266,7 @@ export default function RoomsSection() {
             <div className={ui.extras}>
               {photos.map((item, i) => (
                 <span key={item.id} className={ui.extra}>
-                  <img className={ui.extraImg} src={item.url} alt="" />
+                  <img className={ui.extraImg} src={item.thumbUrl} alt="" />
                   <span className={ui.extraActions}>
                     <button className={ui.icon} type="button" onClick={() => movePhoto(item, 'up')} disabled={i === 0} aria-label="Раньше">
                       ←

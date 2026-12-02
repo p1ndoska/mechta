@@ -1,0 +1,2 @@
+ALTER TABLE "Room" ADD COLUMN "photoCompressed" BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE "RoomPhoto" ADD COLUMN "thumb" BYTEA;

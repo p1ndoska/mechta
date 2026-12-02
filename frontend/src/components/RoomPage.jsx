@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { pick } from './Rooms.jsx';
 import BookingForm from './BookingForm.jsx';
 
@@ -11,9 +11,58 @@ const texts = {
 const subtitle = 'mt-14 mb-6 text-[28px] font-medium text-room-accent max-xl:mt-10';
 const title = 'text-title font-medium text-room-accent max-xl:text-[32px]';
 const text = 'mt-6 text-[17px] leading-[1.7] whitespace-pre-line text-ink-muted';
-const photoButton = 'group block w-full cursor-zoom-in border-0 bg-transparent p-0';
+const photoButton = 'group block cursor-zoom-in border-0 bg-transparent p-0';
 const lightboxNav =
   'absolute top-1/2 -translate-y-1/2 cursor-pointer border-0 bg-transparent p-4 text-[56px] leading-none text-white max-xl:top-auto max-xl:bottom-0 max-xl:translate-y-0';
+
+const carouselNav =
+  'absolute top-1/2 z-10 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-0 bg-white/90 text-[28px] leading-none text-room-accent shadow-md transition-opacity duration-150 hover:bg-white disabled:pointer-events-none disabled:opacity-0 max-xl:size-9 max-xl:text-[22px]';
+
+// Фото одного размера в одну строку; если не помещаются, листаются стрелками или свайпом
+function PhotoCarousel({ photos, onOpen }) {
+  const ref = useRef(null);
+  const [edges, setEdges] = useState({ start: true, end: true });
+
+  const update = useCallback(() => {
+    const el = ref.current;
+    setEdges({ start: el.scrollLeft <= 1, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 1 });
+  }, []);
+
+  useEffect(() => {
+    const observer = new ResizeObserver(update);
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [update, photos.length]);
+
+  const scroll = (d) => ref.current.scrollBy({ left: d * ref.current.clientWidth, behavior: 'smooth' });
+
+  return (
+    <div className="relative">
+      <div
+        ref={ref}
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] max-xl:gap-2.5 [&::-webkit-scrollbar]:hidden"
+        onScroll={update}
+      >
+        {photos.map((photo, i) => (
+          <button
+            key={photo.id}
+            className={`${photoButton} w-[calc((100%-3rem)/4)] shrink-0 snap-start max-xl:w-[calc((100%-0.625rem)/2)]`}
+            type="button"
+            onClick={() => onOpen(i)}
+          >
+            <img className="block aspect-[4/3] w-full rounded-md object-cover transition-opacity duration-150 group-hover:opacity-85" src={photo.thumbUrl} alt="" loading="lazy" />
+          </button>
+        ))}
+      </div>
+      <button className={`${carouselNav} left-2`} type="button" onClick={() => scroll(-1)} disabled={edges.start} aria-label="Назад">
+        ‹
+      </button>
+      <button className={`${carouselNav} right-2`} type="button" onClick={() => scroll(1)} disabled={edges.end} aria-label="Вперёд">
+        ›
+      </button>
+    </div>
+  );
+}
 
 function Lightbox({ photos, index, setIndex }) {
   const close = () => setIndex(null);
@@ -105,7 +154,7 @@ export default function RoomPage({ id, lang }) {
           <>
             <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] items-start gap-12 max-xl:grid-cols-1 max-xl:gap-6">
               {room.photoUrl && (
-                <button className={photoButton} type="button" onClick={() => setOpen(0)}>
+                <button className={`${photoButton} w-full`} type="button" onClick={() => setOpen(0)}>
                   <img className="block aspect-[4/3] w-full rounded-lg object-cover" src={room.photoUrl} alt={pick(room.title, lang)} />
                 </button>
               )}
@@ -121,18 +170,7 @@ export default function RoomPage({ id, lang }) {
             {room.photos.length > 0 && (
               <>
                 <h2 className={subtitle}>{t.photos}</h2>
-                <div className="grid grid-cols-4 gap-4 max-xl:grid-cols-2 max-xl:gap-2.5">
-                  {room.photos.map((photo, i) => (
-                    <button
-                      key={photo.id}
-                      className={photoButton}
-                      type="button"
-                      onClick={() => setOpen(i + (room.photoUrl ? 1 : 0))}
-                    >
-                      <img className="block aspect-[4/3] w-full rounded-md object-cover transition-opacity duration-150 group-hover:opacity-85" src={photo.url} alt="" loading="lazy" />
-                    </button>
-                  ))}
-                </div>
+                <PhotoCarousel photos={room.photos} onOpen={(i) => setOpen(i + (room.photoUrl ? 1 : 0))} />
               </>
             )}
             {room.amenities.length > 0 && (
