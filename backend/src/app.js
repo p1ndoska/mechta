@@ -1,5 +1,4 @@
 const express = require('express');
-const cors = require('cors');
 const prisma = require('./prisma');
 const { getRatings } = require('./ratings');
 const adminRoutes = require('./admin/routes');
@@ -10,7 +9,8 @@ const bookings = require('./bookings');
 
 const app = express();
 
-app.use(cors());
+// Сайт и API на одном адресе (nginx), поэтому CORS не нужен
+app.disable('x-powered-by');
 // Запас для длинных текстов страниц из панели администратора
 app.use(express.json({ limit: '2mb' }));
 
