@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // Текст на выбранном языке, а если его нет — на русском
 export const pick = (texts, lang) => texts[lang] || texts.ru;
@@ -15,7 +15,9 @@ const MAX_FEATURED = 3;
 // Карточки добавляются в панели администратора, вкладка «Номера»
 export default function Rooms({ lang }) {
   const [rooms, setRooms] = useState([]);
+  const ref = useRef(null);
   const t = texts[lang];
+  const hasRooms = rooms.length > 0;
 
   useEffect(() => {
     fetch('/api/rooms')
@@ -24,10 +26,16 @@ export default function Rooms({ lang }) {
       .catch(() => {});
   }, []);
 
-  if (rooms.length === 0) return null;
+  useEffect(() => {
+    if (hasRooms && window.location.hash === '#rooms') {
+      ref.current?.scrollIntoView();
+    }
+  }, [hasRooms]);
+
+  if (!hasRooms) return null;
 
   return (
-    <section className="bg-burgundy px-8 pt-16 pb-20 text-sand-light max-xl:px-5 max-xl:pt-10 max-xl:pb-12" id="rooms">
+    <section ref={ref} className="bg-burgundy px-8 pt-16 pb-20 text-sand-light max-xl:px-5 max-xl:pt-10 max-xl:pb-12" id="rooms">
       <h2 className="mb-11 text-center text-title font-medium text-sand max-xl:mb-8 max-xl:text-[32px]">{t.title}</h2>
       <div className="mx-auto grid max-w-content grid-cols-3 gap-x-10 gap-y-14 max-xl:grid-cols-2 max-xl:gap-x-6 max-xl:gap-y-11 max-sm:max-w-[440px] max-sm:grid-cols-1">
         {rooms.slice(0, MAX_FEATURED).map((room) => (
