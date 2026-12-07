@@ -20,15 +20,15 @@ export default function Booking({ lang }) {
       id="booking"
     >
       <div className="relative max-w-[900px]">
-        <h2 className="mb-3.5 text-[length:clamp(24px,2.4vw,40px)] leading-[1.2] font-medium text-cream max-lg:mb-2.5 max-lg:text-[length:clamp(20px,5vw,26px)]">
+        <h2 className="mb-3.5 text-title leading-[1.2] font-medium text-cream max-lg:mb-2.5 max-lg:text-title-sm">
           {t('booking.title')}
         </h2>
-        <p className="mx-auto mb-7 max-w-[620px] text-[length:clamp(12px,1vw,15px)] leading-[1.6] text-cream-text max-lg:mb-[18px] max-lg:text-[13px] max-lg:leading-[1.5]">
+        <p className="mx-auto mb-7 max-w-[700px] text-body leading-[1.6] text-cream-text max-lg:mb-[18px] max-lg:text-body-sm max-lg:leading-[1.5]">
           {t('booking.text')}
         </p>
         <a
           href="/rooms"
-          className="inline-block rounded-full bg-button-light px-[26px] py-2.5 text-[length:clamp(12px,0.9vw,14px)] font-semibold text-espresso transition-colors duration-200 hover:bg-button-light-hover max-lg:px-5 max-lg:py-[9px] max-lg:text-[13px]"
+          className="inline-block rounded-full bg-button-light px-7 py-3 text-button font-semibold text-espresso transition-colors duration-200 hover:bg-button-light-hover max-lg:px-6 max-lg:py-2.5"
         >
           {t('booking.button')}
         </a>

@@ -71,10 +71,17 @@
   --color-error: #b3261e;
   --color-success: #3d6b22;
 
-  /* Размеры шрифта заголовков и цен */
-  --text-title: 40px;
-  --text-title-sm: 30px;
-  --text-price: 34px;
+  /* Размеры шрифта */
+  --text-title: 44px;
+  --text-title-sm: 32px;
+  --text-subtitle: 30px;
+  --text-card-title: 24px;
+  --text-card-title-sm: 20px;
+  --text-price: 36px;
+  --text-price-sm: 28px;
+  --text-body: 19px;
+  --text-body-sm: 16px;
+  --text-button: 16px;
 
   /* Ширина содержимого блоков */
   --container-content: 1240px;

@@ -8,9 +8,9 @@ const texts = {
   be: { locale: 'be-BY', back: 'Усе нумары', from: 'ад', photos: 'Фотаздымкі', amenities: 'Выгоды для камфортнага пражывання:', tariffs: 'Тарыфы', book: 'Забраніраваць', hotel: 'гасцініца «Мечта»', notFound: 'Нумар не знойдзены', loading: 'Загрузка…' },
 };
 
-const subtitle = 'mt-14 mb-6 text-[28px] font-medium text-room-accent max-xl:mt-10';
-const title = 'text-title font-medium text-room-accent max-xl:text-[32px]';
-const text = 'mt-6 text-[17px] leading-[1.7] whitespace-pre-line text-ink-muted';
+const subtitle = 'mt-14 mb-6 text-subtitle font-medium text-room-accent max-xl:mt-10 max-xl:text-card-title';
+const title = 'text-title font-medium text-room-accent max-xl:text-title-sm';
+const text = 'mt-6 text-body leading-[1.7] whitespace-pre-line text-ink-muted max-xl:text-body-sm';
 const photoButton = 'group block cursor-zoom-in border-0 bg-transparent p-0';
 const lightboxNav =
   'absolute top-1/2 -translate-y-1/2 cursor-pointer border-0 bg-transparent p-4 text-[56px] leading-none text-white max-xl:top-auto max-xl:bottom-0 max-xl:translate-y-0';
@@ -145,7 +145,7 @@ export default function RoomPage({ id, lang }) {
   return (
     <section className="box-content min-h-[70vh] border-t border-card-line bg-white px-8 pt-10 pb-20 text-ink max-xl:px-5 max-xl:pt-7 max-xl:pb-14">
       <div className="mx-auto max-w-content">
-        <a className="mb-7 inline-block text-[16px] text-room-accent hover:underline" href="/rooms">
+        <a className="mb-7 inline-block text-body text-room-accent hover:underline max-xl:text-body-sm" href="/rooms">
           ← {t.back}
         </a>
         {room === undefined && <p className={text}>{t.loading}</p>}
@@ -160,7 +160,7 @@ export default function RoomPage({ id, lang }) {
               )}
               <div>
                 <h1 className={title}>{pick(room.title, lang)}</h1>
-                <p className="mt-[18px] text-price font-semibold text-ink max-xl:text-[28px]">
+                <p className="mt-[18px] text-price font-semibold text-ink max-xl:text-price-sm">
                   {room.priceFrom && `${t.from} `}
                   <span className="text-tariff-price">{room.price.toLocaleString(t.locale, { maximumFractionDigits: 2 })}</span> BYN
                 </p>
@@ -176,7 +176,7 @@ export default function RoomPage({ id, lang }) {
             {room.amenities.length > 0 && (
               <>
                 <h2 className={subtitle}>{t.amenities}</h2>
-                <ul className="list-disc columns-4 gap-x-10 pl-5 text-[17px] text-ink marker:text-room-accent max-xl:columns-2 max-sm:columns-1">
+                <ul className="list-disc columns-4 gap-x-10 pl-5 text-body text-ink marker:text-room-accent max-xl:columns-2 max-xl:text-body-sm max-sm:columns-1">
                   {room.amenities.map((item, i) => (
                     <li key={i} className="mb-2.5 break-inside-avoid">
                       {pick(item, lang)}
@@ -192,19 +192,19 @@ export default function RoomPage({ id, lang }) {
                   {room.tariffs.map((item, i) => (
                     <li
                       key={i}
-                      className="flex w-[220px] flex-col items-center rounded-md border border-tariff-line bg-white px-5 pt-8 pb-6 text-center shadow-card max-sm:w-full"
+                      className="flex w-[240px] flex-col items-center rounded-md border border-tariff-line bg-white px-5 pt-8 pb-6 text-center shadow-card max-sm:w-full"
                     >
-                      <p className="text-[34px] leading-none font-semibold text-tariff-price">
+                      <p className="text-price leading-none font-semibold text-tariff-price max-xl:text-price-sm">
                         {item.price.toLocaleString(t.locale, { maximumFractionDigits: 2 })} BYN
                       </p>
                       <div className="flex-1">
-                        <h3 className="mt-4 text-[16px] font-semibold text-ink">{pick(item.name, lang)}</h3>
+                        <h3 className="mt-4 text-body font-semibold text-ink max-xl:text-body-sm">{pick(item.name, lang)}</h3>
                         {pick(item.description, lang) && (
-                          <p className="mt-2 text-[14px] leading-[1.5] text-ink-muted">{pick(item.description, lang)}</p>
+                          <p className="mt-2 text-[16px] leading-[1.5] text-ink-muted">{pick(item.description, lang)}</p>
                         )}
                       </div>
                       <button
-                        className="mt-5 inline-block cursor-pointer rounded-full bg-olive px-6 py-2.5 text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-olive-hover"
+                        className="mt-5 inline-block cursor-pointer rounded-full bg-olive px-6 py-2.5 text-button font-semibold text-white transition-colors duration-200 hover:bg-olive-hover"
                         type="button"
                         onClick={() => setBooking(item)}
                       >

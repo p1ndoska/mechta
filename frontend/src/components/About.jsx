@@ -24,7 +24,7 @@ export default function About({ lang }) {
       <div className="mx-auto grid max-w-content grid-cols-2 items-center gap-14 max-xl:grid-cols-1 max-xl:gap-7">
         <div>
           <h2 className="text-title leading-[1.2] font-medium text-wheat max-xl:text-title-sm">{t.title}</h2>
-          <p className="mt-7 text-[17px] leading-[1.7] max-xl:mt-[18px] max-xl:text-[16px]">{t.text}</p>
+          <p className="mt-7 text-body leading-[1.7] max-xl:mt-[18px] max-xl:text-body-sm">{t.text}</p>
         </div>
         <img className="block aspect-[4/3] w-full rounded-lg object-cover" src="/images/about/atrium.jpg" alt={t.alt} loading="lazy" />
       </div>

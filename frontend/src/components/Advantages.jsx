@@ -32,8 +32,8 @@ export default function Advantages({ lang }) {
           <li key={id} className="flex items-start gap-4">
             <img className="size-10 flex-none object-contain" src={`${ICONS}/${icon}`} alt="" />
             <span>
-              <span className="block text-[18px] font-semibold text-ink">{t(`advantages.${id}.title`)}</span>
-              <span className="mt-1.5 block text-[16px] leading-[1.5] text-ink-muted">{t(`advantages.${id}.text`)}</span>
+              <span className="block text-card-title-sm font-semibold text-ink">{t(`advantages.${id}.title`)}</span>
+              <span className="mt-1.5 block text-body leading-[1.5] text-ink-muted max-xl:text-body-sm">{t(`advantages.${id}.text`)}</span>
             </span>
           </li>
         ))}

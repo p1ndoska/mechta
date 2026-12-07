@@ -90,11 +90,11 @@ export default function Header({ lang, setLang }) {
 
         <nav id="header-nav" className={`flex items-center gap-[30px] max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:z-10 max-lg:flex-col max-lg:gap-[18px] max-lg:border-b max-lg:border-line max-lg:bg-white max-lg:px-4 max-lg:pt-5 max-lg:pb-6 max-lg:shadow-menu ${menuOpen ? 'max-lg:flex' : 'max-lg:hidden'}`}>
           {t.nav.map((label, i) => (
-            <a key={navLinks[i]} href={navLinks[i]} className="text-[16px] text-text-dark hover:text-accent" onClick={closeMenu}>
+            <a key={navLinks[i]} href={navLinks[i]} className="text-[17px] text-text-dark hover:text-accent" onClick={closeMenu}>
               {label}
             </a>
           ))}
-          <a href="/#rooms" className="rounded-full border-[1.5px] border-navy px-[22px] py-[9px] text-[16px] font-semibold text-navy transition-colors duration-200 hover:bg-navy hover:text-white" onClick={closeMenu}>
+          <a href="/#rooms" className="rounded-full border-[1.5px] border-navy px-[22px] py-[9px] text-[17px] font-semibold text-navy transition-colors duration-200 hover:bg-navy hover:text-white" onClick={closeMenu}>
             {t.choose}
           </a>
           <button

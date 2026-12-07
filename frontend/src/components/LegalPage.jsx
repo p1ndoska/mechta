@@ -65,9 +65,9 @@ export default function LegalPage({ page, lang }) {
   return (
     <section className="min-h-[60vh] bg-white px-10 pt-16 pb-20 max-xl:px-5 max-xl:pt-10 max-xl:pb-12">
       <div className="mx-auto max-w-[860px]">
-        <h1 className="mb-8 text-[28px] font-semibold text-pine max-xl:text-[24px]">{title}</h1>
+        <h1 className="mb-8 text-title-sm font-semibold text-pine max-xl:text-card-title">{title}</h1>
         {text && (
-          <div className="text-[16px] leading-[1.7] break-words text-ink max-xl:text-[15px]">
+          <div className="text-body leading-[1.7] break-words text-ink max-xl:text-body-sm">
             {blocks(text[lang] || text.ru).map((block, i) => (
               <Block key={i} {...block} />
             ))}

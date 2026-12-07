@@ -36,7 +36,7 @@ export default function Rooms({ lang }) {
 
   return (
     <section ref={ref} className="bg-burgundy px-8 pt-16 pb-20 text-sand-light max-xl:px-5 max-xl:pt-10 max-xl:pb-12" id="rooms">
-      <h2 className="mb-11 text-center text-title font-medium text-sand max-xl:mb-8 max-xl:text-[32px]">{t.title}</h2>
+      <h2 className="mb-11 text-center text-title font-medium text-sand max-xl:mb-8 max-xl:text-title-sm">{t.title}</h2>
       <div className="mx-auto grid max-w-content grid-cols-3 gap-x-10 gap-y-14 max-xl:grid-cols-2 max-xl:gap-x-6 max-xl:gap-y-11 max-sm:max-w-[440px] max-sm:grid-cols-1">
         {rooms.slice(0, MAX_FEATURED).map((room) => (
           <a key={room.id} className="group flex flex-col items-start" href={`/rooms/${room.id}`}>
@@ -45,13 +45,13 @@ export default function Rooms({ lang }) {
             ) : (
               <div className={photo} />
             )}
-            <h3 className="mt-6 text-[24px] font-semibold text-sand max-xl:text-[21px]">{pick(room.title, lang)}</h3>
-            {pick(room.description, lang) && <p className="mt-3.5 line-clamp-4 text-[16px] leading-[1.6] text-sand-text">{pick(room.description, lang)}</p>}
-            <p className="mt-auto pt-6 text-price font-semibold text-ivory max-xl:text-[30px]">
+            <h3 className="mt-6 text-card-title font-semibold text-sand max-xl:text-card-title-sm">{pick(room.title, lang)}</h3>
+            {pick(room.description, lang) && <p className="mt-3.5 line-clamp-4 text-body leading-[1.6] text-sand-text max-xl:text-body-sm">{pick(room.description, lang)}</p>}
+            <p className="mt-auto pt-6 text-price font-semibold text-ivory max-xl:text-price-sm">
               {room.priceFrom && `${t.from} `}
               {room.price.toLocaleString(t.locale, { maximumFractionDigits: 2 })} BYN
             </p>
-            <span className="mt-4 cursor-pointer rounded-full bg-olive px-7 py-[13px] text-[16px] font-semibold text-white group-hover:bg-olive-hover">
+            <span className="mt-4 cursor-pointer rounded-full bg-olive px-7 py-[13px] text-button font-semibold text-white group-hover:bg-olive-hover">
               {t.more} <span aria-hidden="true">→</span>
             </span>
           </a>

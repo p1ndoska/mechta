@@ -20,7 +20,7 @@ export default function Footer({ lang }) {
     <footer className="bg-footer px-6 py-9 max-lg:py-7">
       <nav className="mx-auto flex max-w-content flex-wrap items-center justify-center gap-x-8 gap-y-3 max-sm:flex-col">
         {links.map(([key, href]) => (
-          <a key={key} href={href} className="text-[14px] text-white hover:underline">
+          <a key={key} href={href} className="text-button text-white hover:underline">
             {t[key]}
           </a>
         ))}

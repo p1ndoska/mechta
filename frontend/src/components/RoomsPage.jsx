@@ -8,8 +8,8 @@ const texts = {
   be: { locale: 'be-BY', title: 'Нумары для пражывання', hotel: 'гасцініца «Мечта»', from: 'ад', book: 'Забраніраваць', more: 'Падрабязней', loading: 'Загрузка…', empty: 'Нумары пакуль не дададзены' },
 };
 
-const button = 'inline-block rounded-full px-6 py-2.5 text-[14px] font-semibold text-white transition-colors duration-200';
-const note = 'text-center text-[16px] text-ink-muted';
+const button = 'inline-block rounded-full px-6 py-2.5 text-button font-semibold text-white transition-colors duration-200';
+const note = 'text-center text-body text-ink-muted max-xl:text-body-sm';
 
 // Все номера из панели администратора, вкладка «Номера»
 export default function RoomsPage({ lang }) {
@@ -31,7 +31,7 @@ export default function RoomsPage({ lang }) {
 
   return (
     <section className="bg-white px-10 pt-16 pb-20 max-xl:px-5 max-xl:pt-10 max-xl:pb-12">
-      <h1 className="mb-14 text-center text-[28px] font-semibold text-pine max-xl:mb-8 max-xl:text-[24px]">{t.title}</h1>
+      <h1 className="mb-14 text-center text-title font-semibold text-pine max-xl:mb-8 max-xl:text-title-sm">{t.title}</h1>
       {rooms === null && <p className={note}>{t.loading}</p>}
       {rooms?.length === 0 && <p className={note}>{t.empty}</p>}
       <div className="mx-auto flex max-w-[1840px] flex-col gap-10 max-xl:gap-6">
@@ -41,12 +41,12 @@ export default function RoomsPage({ lang }) {
             className="grid grid-cols-[minmax(0,47fr)_minmax(0,53fr)] overflow-hidden rounded-lg border-6 border-olive/30 bg-white max-xl:grid-cols-1 max-xl:border-4"
           >
             <div className="flex items-center justify-center px-10 py-12 max-xl:order-last max-xl:px-5 max-xl:py-7">
-              <div className="w-full max-w-[340px]">
-                <h2 className="text-[19px] font-semibold text-indigo">{pick(room.title, lang)}</h2>
+              <div className="w-full max-w-[440px]">
+                <h2 className="text-card-title font-semibold text-indigo max-xl:text-card-title-sm">{pick(room.title, lang)}</h2>
                 {pick(room.description, lang) && (
-                  <p className="mt-3 line-clamp-5 text-[13px] leading-[1.6] text-ink-muted">{pick(room.description, lang)}</p>
+                  <p className="mt-3 line-clamp-5 text-body leading-[1.6] text-ink-muted max-xl:text-body-sm">{pick(room.description, lang)}</p>
                 )}
-                <p className="mt-4 text-[24px] font-medium text-ink">
+                <p className="mt-4 text-price font-semibold text-ink max-xl:text-price-sm">
                   {room.priceFrom && `${t.from} `}
                   {room.price.toLocaleString(t.locale, { maximumFractionDigits: 2 })} BYN
                 </p>
