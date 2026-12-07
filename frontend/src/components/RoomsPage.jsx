@@ -8,7 +8,8 @@ const texts = {
   be: { locale: 'be-BY', title: 'Нумары для пражывання', hotel: 'гасцініца «Мечта»', from: 'ад', book: 'Забраніраваць', more: 'Падрабязней', loading: 'Загрузка…', empty: 'Нумары пакуль не дададзены' },
 };
 
-const button = 'inline-block rounded-full px-6 py-2.5 text-button font-semibold text-white transition-colors duration-200';
+const button =
+  'inline-block whitespace-nowrap rounded-full px-6 py-2.5 text-center text-button font-semibold text-white transition-colors duration-200 max-sm:px-4 max-sm:text-[14px] max-xs:px-3 max-xs:text-[13px]';
 const note = 'text-center text-body text-ink-muted max-xl:text-body-sm';
 
 // Все номера из панели администратора, вкладка «Номера»
@@ -50,7 +51,7 @@ export default function RoomsPage({ lang }) {
                   {room.priceFrom && `${t.from} `}
                   {room.price.toLocaleString(t.locale, { maximumFractionDigits: 2 })} BYN
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2.5">
+                <div className="mt-4 flex flex-nowrap gap-2.5 max-sm:gap-2">
                   <button className={`${button} cursor-pointer bg-olive hover:bg-olive-hover`} type="button" onClick={() => setBooking(room.id)}>
                     {t.book}
                   </button>
