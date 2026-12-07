@@ -162,7 +162,7 @@ export default function RoomPage({ id, lang }) {
                 <h1 className={title}>{pick(room.title, lang)}</h1>
                 <p className="mt-[18px] text-price font-semibold text-ink max-xl:text-[28px]">
                   {room.priceFrom && `${t.from} `}
-                  {room.price.toLocaleString(t.locale, { maximumFractionDigits: 2 })} BYN
+                  <span className="text-tariff-price">{room.price.toLocaleString(t.locale, { maximumFractionDigits: 2 })}</span> BYN
                 </p>
                 {pick(room.description, lang) && <p className={text}>{pick(room.description, lang)}</p>}
               </div>
