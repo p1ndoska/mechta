@@ -210,7 +210,7 @@ export default function RoomsSection() {
 
   return (
     <section className={ui.section}>
-      <p className={ui.muted}>Карточки показываются на сайте в блоке «Часто выбирают» в этом порядке.</p>
+      <p className={ui.muted}>Первые три карточки показываются на главной в блоке «Часто выбирают» в этом порядке, все номера — на странице «Номера».</p>
       {rooms.length > 0 ? (
         <ul className={ui.list}>
           {rooms.map((room, i) => (

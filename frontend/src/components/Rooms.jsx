@@ -10,6 +10,7 @@ const texts = {
 };
 
 const photo = 'aspect-[7/9] w-full rounded-lg bg-white/12 object-cover';
+const MAX_FEATURED = 3;
 
 // Карточки добавляются в панели администратора, вкладка «Номера»
 export default function Rooms({ lang }) {
@@ -29,7 +30,7 @@ export default function Rooms({ lang }) {
     <section className="bg-burgundy px-8 pt-16 pb-20 text-sand-light max-xl:px-5 max-xl:pt-10 max-xl:pb-12" id="rooms">
       <h2 className="mb-11 text-center text-title font-medium text-sand max-xl:mb-8 max-xl:text-[32px]">{t.title}</h2>
       <div className="mx-auto grid max-w-content grid-cols-3 gap-x-10 gap-y-14 max-xl:grid-cols-2 max-xl:gap-x-6 max-xl:gap-y-11 max-sm:max-w-[440px] max-sm:grid-cols-1">
-        {rooms.map((room) => (
+        {rooms.slice(0, MAX_FEATURED).map((room) => (
           <a key={room.id} className="group flex flex-col items-start" href={`/rooms/${room.id}`}>
             {room.photoUrl ? (
               <img className={photo} src={room.photoUrl} alt={pick(room.title, lang)} loading="lazy" />
